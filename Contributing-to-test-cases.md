@@ -211,3 +211,43 @@ _:report a report:PolicyReport;
 ```
 
 ### Requirements for the Test Case File
+
+- Each test case file should contain **one** `ex:TestCase` instance.
+- This instance should contain an `dct:title` property that explains the test case in plain language.
+- This instance should have a `ex:policy` with the grounded identifier of the `odrl:Set` instance.
+- This instance should have a `ex:sotw` with the grounded identifier of the `ex:Sotw` instance.
+- Optionally a `ex:request` with the grounded identifier of the `odrl:Request` instance.
+
+Example test case:
+
+```
+@prefix odrl: <http://www.w3.org/ns/odrl/2/>.
+@prefix ex: <http://example.org/>.
+@prefix dct: <http://purl.org/dc/terms/>.
+@prefix report: <https://w3id.org/force/compliance-report#>.
+
+<> a ex:TestCase;
+    dct:title "Any request results into yes (Alice Request).";
+    ex:policy <urn:uuid:95084b56-20fb-48e2-92bf-268aefd6bfd9>;
+    ex:request <urn:uuid:1d765e78-181f-48e9-b5d4-63fa14105435>;
+    ex:sotw <urn:uuid:4a27bae7-32ae-4693-9473-63100190acc4>;
+    ex:expectedReport [
+        a report:PolicyReport;
+        report:policy <urn:uuid:95084b56-20fb-48e2-92bf-268aefd6bfd9>;
+        report:policyRequest <urn:uuid:1d765e78-181f-48e9-b5d4-63fa14105435>;
+        report:ruleReport [ 
+           a report:PermissionReport;
+           report:attemptState report:Attempted;
+           report:rule <urn:uuid:9d4de683-5c29-44de-9cf5-29bb9da0dc26>;
+           report:ruleRequest <urn:uuid:f0e623a2-5db7-4597-aca2-82174eb572b9>;
+           report:activationState report:Active
+        ]
+    ].
+```
+
+Where:
+
+ - `report:policy` is a copy of `ex:policy`;
+ - `report:policyRequest` is a copy of `ex:request`;
+ - `report:rule` is the grounded identifier of a `odrl:Permission` or `odrl:Prohibition` in the policy file;
+ - `report:ruleRequest` is the grounded identifier of a `odrl:Permission` in the request file.
