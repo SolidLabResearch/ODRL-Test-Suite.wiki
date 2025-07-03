@@ -37,6 +37,8 @@ To overwrite the file with the grounded version use:
 odrl-test-utils ground -x path/to/file.ttl
 ```
 
+This grounding program will also convert `<../path/to/file>` references to the main subject UUID identifiers in those files.
+
 ## Requirements for Test Case Files
 
 In the examples below we assume that a grounder is used to transform the blank nodes in the examples.
