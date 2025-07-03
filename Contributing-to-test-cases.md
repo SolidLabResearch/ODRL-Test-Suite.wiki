@@ -1,4 +1,4 @@
-## Folder structure
+## Folder Structure
 
 Test cases must be contributed to the `data` folder which has the following structure:
 
@@ -36,3 +36,31 @@ To overwrite the file with the grounded version use:
 ```
 npx odrl-test-utils ground -x path/to/file.ttl
 ```
+
+## Requirements for Test Case Files
+
+In the examples below we assume that a grounder is used to transform the blank nodes in the examples.
+
+### Requirements for the Policy File
+
+- Each policy file should containe **one** `odrl:Set` instance.
+- This instance should contain an `odrl:description` property that explains the policy in plain language.
+
+Example policy:
+
+```(turtle)
+@prefix odrl: <http://www.w3.org/ns/odrl/2/>.
+@prefix ex: <http://example.org/>.
+
+<> a odrl:Set;
+    odrl:description "Alice is allowed to read resouce X";
+    odrl:permission [
+       a odrl:Permission;
+       odrl:assignee ex:alice;
+       odrl:action odrl:read;
+       odrl:target ex:resourceX
+    ].
+```
+
+## Requirements for the Request File
+
