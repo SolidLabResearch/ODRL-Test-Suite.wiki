@@ -345,7 +345,7 @@ Example with a deep nested PremiseReport
         report:constraintRightOperand 16;
         report:satisfactionState report:Satisfied;
     ]
-    report:satisfactionState report:Satisfied;
+    report:satisfactionState report:Satisfied
 ]
 ```
 
