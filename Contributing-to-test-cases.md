@@ -62,8 +62,8 @@ Example policy:
     ].
 ```
 
-## Requirements for the Request File
+### Requirements for the Request File
 
-## Requirements for the Sotw file
+### Requirements for the Sotw file
 
-## Requirements for the Test Case File
+### Requirements for the Test Case File
