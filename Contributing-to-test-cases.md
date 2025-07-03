@@ -367,6 +367,14 @@ Example with a deep nested PremiseReport
 ]
 ```
 
+## Test the Test Case
+
+Run the `demo/test-case.ts` command with the grounded identifier of the test case to test the setup:
+
+```
+npx ts-node demo/test-case.ts <grounded-identifier-of-test-case>
+```
+
 ## Helper Tools
 
 The `odrl-test-utils` command can be used the generate sample files for policy, request, sotw and test case files:
