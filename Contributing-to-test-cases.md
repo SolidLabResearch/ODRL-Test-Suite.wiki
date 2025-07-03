@@ -43,7 +43,7 @@ In the examples below we assume that a grounder is used to transform the blank n
 
 ### Requirements for the Policy File
 
-- Each policy file should containe **one** `odrl:Set` instance.
+- Each policy file should contain **one** `odrl:Set` instance.
 - This instance should contain an `odrl:description` property that explains the policy in plain language.
 
 Example policy:
@@ -63,6 +63,28 @@ Example policy:
 ```
 
 ### Requirements for the Request File
+
+- Each request file should contain **one** `odrl:Request` instance.
+- This instance should contain a `dct:description` property that exaplins the request in plain language.
+- This instance typically requests the *permission* of *assignee* to do an *action* on a particular *target*.
+
+Example request:
+
+```(turtle)
+@prefix odrl: <http://www.w3.org/ns/odrl/2/>.
+@prefix ex: <http://example.org/>.
+
+@prefix dct: <http://purl.org/dc/terms/>.
+
+<> a odrl:Request;
+    dct:description "<changeme> description";
+    odrl:permission [
+       a odrl:Permission;
+       odrl:assignee ex:alice;
+       odrl:action odrl:read;
+       odrl:target ex:resourceX
+    ].
+```
 
 ### Requirements for the Sotw file
 
