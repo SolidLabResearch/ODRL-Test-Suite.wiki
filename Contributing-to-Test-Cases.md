@@ -19,6 +19,8 @@ Test cases must be contributed to the `data` folder which has the following stru
 
 ## Grounding
 
+Grounding is the process to convert blank nodes into UUID URIs.
+
 To ease the grounding of a Turtle document the `odrl-test-utils` package can be installed:
 
 ```
