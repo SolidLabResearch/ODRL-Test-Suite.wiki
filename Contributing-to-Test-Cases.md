@@ -15,7 +15,7 @@ Test cases must be contributed to the `data` folder which has the following stru
     - Write Turtle documents.
     - **Do not use blank nodes**.
     - Blank nodes should be translated into URI-s (e.g. UUID URIs as in `<urn:uuid:4129123f-d8a8-481e-87fc-aba6dda5b6a5>`).
-    - This transformation of blank nodes is also called `grounding` the graph.
+    - This transformation of blank nodes is also called "grounding" the graph.
 
 ## Grounding
 
