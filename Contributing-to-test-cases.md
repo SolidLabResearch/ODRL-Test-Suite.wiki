@@ -302,7 +302,7 @@ Example test case with an action report:
 ]
 ```
 
-### Pattern for a ConstraintReport
+#### Pattern for a ConstraintReport
 
 ```
 [
