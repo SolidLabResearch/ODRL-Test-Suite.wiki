@@ -366,3 +366,27 @@ Example with a deep nested PremiseReport
   report:satisfactionState report:Satisfied
 ]
 ```
+
+## Helper Tools
+
+The `odrl-test-utils` command can be used the generate sample files for policy, request, sotw and test case files:
+
+```
+# Create a sample policy
+npx odrl_test_utils sample policy
+
+# Create a sample request
+npx odrl_test_request sample request
+
+# Create a sample state of the world (sotw)
+npx odrl_test_utils sample sotw
+
+# Create a sample test case
+npx odrl_test_utils sample testcase
+
+# Create a sample test case for a prohibition
+npx odlr_test_utils sample --type prohibition testcase
+
+# Create a sample test case with an action, constraint, party and target report
+npx odrl_test_utils sample --action --constraint --party --target testcase
+```
