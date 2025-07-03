@@ -251,3 +251,100 @@ Where:
  - `report:policyRequest` is a copy of `ex:request`;
  - `report:rule` is the grounded identifier of a `odrl:Permission` or `odrl:Prohibition` in the policy file;
  - `report:ruleRequest` is the grounded identifier of a `odrl:Permission` in the request file.
+
+Optionally a test case can contain one or more instances of PremiseReport-s:
+
+ - `ActionReport`
+ - `ConstraintReport`
+ - `PartyReport`
+ - `TargetReport`
+
+
+These reports should be provided as values to the `report:premiseReport` property.
+
+Example test case with an action report:
+
+```
+@prefix odrl: <http://www.w3.org/ns/odrl/2/>.
+@prefix ex: <http://example.org/>.
+@prefix dct: <http://purl.org/dc/terms/>.
+@prefix report: <https://w3id.org/force/compliance-report#>.
+
+<> a ex:TestCase;
+    dct:title "Any request results into yes (Alice Request).";
+    ex:policy <urn:uuid:95084b56-20fb-48e2-92bf-268aefd6bfd9>;
+    ex:request <urn:uuid:1d765e78-181f-48e9-b5d4-63fa14105435>;
+    ex:sotw <urn:uuid:4a27bae7-32ae-4693-9473-63100190acc4>;
+    ex:expectedReport [
+        a report:PolicyReport;
+        report:policy <urn:uuid:95084b56-20fb-48e2-92bf-268aefd6bfd9>;
+        report:policyRequest <urn:uuid:1d765e78-181f-48e9-b5d4-63fa14105435>;
+        report:ruleReport [ 
+           a report:PermissionReport;
+           report:attemptState report:Attempted;
+           report:rule <urn:uuid:9d4de683-5c29-44de-9cf5-29bb9da0dc26>;
+           report:ruleRequest <urn:uuid:f0e623a2-5db7-4597-aca2-82174eb572b9>;
+           report:premiseReport [
+               a report:ActionReport;
+               report:satisfactionState report:Satisfied.
+           ];
+           report:activationState report:Active
+        ]
+    ].
+```
+
+#### Pattern for an ActionReport
+
+```
+[
+  a report:ActionReport;
+  report:satisfactionState report:Satisfied
+]
+```
+
+### Pattern for a ConstraintReport
+
+```
+[
+    a report:ConstraintReport;
+    report:constraint <urn:uuid:f2827c25-a171-4ec6-ab2e-3388e6b76b69>;
+    report:constraintLeftOperand "2024-02-12T11:20:10.999Z"^^xsd:dateTime;
+    report:constraintOperator odrl:lt;
+    report:constraintRightOperand "2024-06-24T17:00:00.000Z"^^xsd:dateTime;
+    report:satisfactionState report:Satisfied;
+]
+```
+
+where:
+
+ - `report:constraint` contains the grounded identifier of the constraint from the policy file;
+ - `report:constraintLeftOperand`, `report:constraintRightOperand` can be optional when no object values are available for the test;
+ - `report:satisfactionState` has value `report:Satisfied` or `report:Unsatisfied`;
+ - Optionally deeper nested `report:premiseReport` properties are available when the `report:constraintOperator` is boolean.
+
+Example with a deep nested PremiseReport
+
+```
+[
+    a report:ConstraintReport;
+    report:constraint <urn:uuid:9357eff0-74ad-4ef2-b7cd-b711773f361b>;
+    report:constraintLogicalOperand odrl:and;
+    report:premiseReport [
+        a report:ConstraintReport;
+        report:constraint <urn:uuid:f2827c25-a171-4ec6-ab2e-3388e6b76b69>;
+        report:constraintLeftOperand "2024-02-12T11:20:10.999Z"^^xsd:dateTime;
+        report:constraintOperator odrl:lt;
+        report:constraintRightOperand "2024-06-24T17:00:00.000Z"^^xsd:dateTime;
+        report:satisfactionState report:Satisfied;
+    ],
+    [
+        a report:ConstraintReport;
+        report:constraint <urn:uuid:f2827c25-a171-4ec6-ab2e-3388e6b76b69>;
+        report:constraintLeftOperand ex:age
+        report:constraintOperator odrl:gt;
+        report:constraintRightOperand 16;
+        report:satisfactionState report:Satisfied;
+    ]
+    report:satisfactionState report:Satisfied;
+]
+```
