@@ -3,9 +3,9 @@
 Test cases must be contributed to the `data` folder which has the following structure:
 
 - `policy` - contains ODRL policies
-- `requests` - contain request documents
-- `sotw` - contain state of the world (sotw) documents
-- `test_cases` - contain test cases
+- `requests` - contains request documents
+- `sotw` - contains state of the world (sotw) documents
+- `test_cases` - contains test cases
 
 ## Requirements
 
@@ -69,7 +69,7 @@ Example policy:
 ### Requirements for the Request File
 
 - Each request file should contain **one** `odrl:Request` instance.
-- This instance should contain a `dct:description` property that exaplins the request in plain language.
+- This instance should contain a `dct:description` property that explains the request in plain language.
 - This instance typically requests the *permission* of *assignee* to do an *action* on a particular *target*.
 
 Example request:
@@ -129,7 +129,7 @@ ex:alice a foaf:Person ;
    foaf:age 16.
 ```
 
-- Optionally a sotw can include information about fulfilment status of duties.
+- Optionally a sotw can include information about fulfillment status of duties.
    - This information needs to be provided using an instance of a PolicyReport.
 
 Example sotw with a fulfilled duty:
