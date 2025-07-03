@@ -86,7 +86,7 @@ Example request:
     ].
 ```
 
-### Requirements for the Sotw file
+### Requirements for the Sotw File
 
 - Each request file should contain **one** `ex:Sotw` instance.
 - This instance should include a `ex:includes` property with the subjects that should be part of the sotw.
