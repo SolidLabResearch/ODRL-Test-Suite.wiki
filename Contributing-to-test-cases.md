@@ -348,3 +348,21 @@ Example with a deep nested PremiseReport
     report:satisfactionState report:Satisfied;
 ]
 ```
+
+#### Pattern for a PartyReport
+
+```
+[
+  a report:PartyReport;
+  report:satisfactionState report:Satisfied
+]
+```
+
+#### Pattern for a TargetReport
+
+```
+[
+  a report:TargetReport;
+  report:satisfactionState report:Satisfied
+]
+```
