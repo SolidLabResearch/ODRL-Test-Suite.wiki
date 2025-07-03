@@ -88,4 +88,126 @@ Example request:
 
 ### Requirements for the Sotw file
 
+- Each request file should contain **one** `ex:Sotw` instance.
+- This instance should include a `ex:includes` property with the subjects that should be part of the sotw.
+- At least a `temp:currentTime` subject should be provided which contains as `dct:issued` a timestamp.
+
+Example minimal sotw:
+
+```(turtle)
+@prefix ex: <http://example.org/>.
+@prefix temp: <http://example.com/request/>.
+@prefix dct: <http://purl.org/dc/terms/>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+<> a ex:Sotw;
+    ex:includes temp:currentTime.
+
+temp:currentTime dct:issued "2024-02-12T05:20:10.999Z"^^xsd:dateTime.
+```
+
+Example sotw with a some extra triples:
+
+
+```(turtle)
+@prefix ex: <http://example.org/>.
+@prefix temp: <http://example.com/request/>.
+@prefix dct: <http://purl.org/dc/terms/>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+
+<> a ex:Sotw;
+    ex:includes temp:currentTime, ex:alice.
+
+temp:currentTime dct:issued "2024-02-12T05:20:10.999Z"^^xsd:dateTime.
+
+ex:alice a foaf:Person ;
+   foaf:age 16.
+```
+
+- Optionally a sotw can include information about fulfilment status of duties.
+   - This information needs to be provided using an instance of a PolicyReport.
+
+Example sotw with a fulfilled duty:
+
+```(turtle)
+@prefix ex: <http://example.org/>.
+@prefix temp: <http://example.com/request/>.
+@prefix dct: <http://purl.org/dc/terms/>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix report: <https://w3id.org/force/compliance-report#>.
+
+<> a ex:Sotw;
+    ex:includes temp:currentTime, _:report.
+
+temp:currentTime dct:issued "2024-02-12T05:20:10.999Z"^^xsd:dateTime.
+
+_:report a report:PolicyReport;
+    report:policy <urn:uuid:5aa7f98c-65e0-4ff2-9846-40203203a58a>;
+    report:ruleReport[
+       a report:DutyReport;
+       report:attemptState report:Attempted;
+       report:rule <urn:uuid:a0b12cb7-d3a1-4953-86da-f59a597615d2>;
+       report:performanceState report:Performed;
+       report:deonticState report:Fulfilled
+    ].
+```
+
+In this example:
+   - `report:policy` has as object the grounded identifier of the policy file `odrl:Set` instance;
+   - `report:rule` has as object the grounded identifier of the policy `odrl:Duty` instance.
+  
+Example sotw with a violated duty:
+
+```(turtle)
+@prefix ex: <http://example.org/>.
+@prefix temp: <http://example.com/request/>.
+@prefix dct: <http://purl.org/dc/terms/>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix report: <https://w3id.org/force/compliance-report#>.
+
+<> a ex:Sotw;
+    ex:includes temp:currentTime, _:report.
+
+temp:currentTime dct:issued "2024-02-12T05:20:10.999Z"^^xsd:dateTime.
+
+_:report a report:PolicyReport;
+    report:policy <urn:uuid:5aa7f98c-65e0-4ff2-9846-40203203a58a>;
+    report:ruleReport[
+       a report:DutyReport;
+       report:attemptState report:Attempted;
+       report:rule <urn:uuid:a0b12cb7-d3a1-4953-86da-f59a597615d2>;
+       report:performanceState report:Unperformed;
+       report:deonticState report:Violated.
+    ].
+```
+
+Example sotw with an unset duty:
+
+```(turtle)
+@prefix ex: <http://example.org/>.
+@prefix temp: <http://example.com/request/>.
+@prefix dct: <http://purl.org/dc/terms/>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix report: <https://w3id.org/force/compliance-report#>.
+
+<> a ex:Sotw;
+    ex:includes temp:currentTime, _:report.
+
+temp:currentTime dct:issued "2024-02-12T05:20:10.999Z"^^xsd:dateTime.
+
+_:report a report:PolicyReport;
+    report:policy <urn:uuid:5aa7f98c-65e0-4ff2-9846-40203203a58a>;
+    report:ruleReport[
+       a report:DutyReport;
+       report:attemptState report:Attempted;
+       report:rule <urn:uuid:a0b12cb7-d3a1-4953-86da-f59a597615d2>;
+       report:performanceState report:Unknown;
+       report:deonticState report:NonSet.
+    ].
+```
+
 ### Requirements for the Test Case File
