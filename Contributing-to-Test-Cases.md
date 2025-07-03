@@ -28,13 +28,13 @@ npm install odrl-test-utils -g
 To show the grounded version of a `path/to/file.ttl` use:
 
 ```
-npx odrl-test-utils ground path/to/file.ttl
+odrl-test-utils ground path/to/file.ttl
 ```
 
 To overwrite the file with the grounded version use:
 
 ```
-npx odrl-test-utils ground -x path/to/file.ttl
+odrl-test-utils ground -x path/to/file.ttl
 ```
 
 ## Requirements for Test Case Files
@@ -381,20 +381,20 @@ The `odrl-test-utils` command can be used the generate sample files for policy, 
 
 ```
 # Create a sample policy
-npx odrl_test_utils sample policy
+odrl_test_utils sample policy
 
 # Create a sample request
-npx odrl_test_request sample request
+odrl_test_request sample request
 
 # Create a sample state of the world (sotw)
-npx odrl_test_utils sample sotw
+odrl_test_utils sample sotw
 
 # Create a sample test case
-npx odrl_test_utils sample testcase
+odrl_test_utils sample testcase
 
 # Create a sample test case for a prohibition
-npx odlr_test_utils sample --type prohibition testcase
+odlr_test_utils sample --type prohibition testcase
 
 # Create a sample test case with an action, constraint, party and target report
-npx odrl_test_utils sample --action --constraint --party --target testcase
+odrl_test_utils sample --action --constraint --party --target testcase
 ```
